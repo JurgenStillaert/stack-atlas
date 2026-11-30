@@ -48,6 +48,7 @@ DATABASES = {"default": {
     "OPTIONS": {"timeout": 10, "transaction_mode": "IMMEDIATE"},
 }}
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+TEST_RUNNER = "app.testing.LocalWorkspaceTestRunner"
 AUTH_USER_MODEL = "app.Learner"
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
