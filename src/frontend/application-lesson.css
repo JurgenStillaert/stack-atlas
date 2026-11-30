@@ -1,0 +1,32 @@
+.application-grid { display:grid; grid-template-columns:minmax(0, .92fr) minmax(0, 1.08fr); gap:1.15rem; align-items:start }
+.activity-card { min-width:0; overflow:hidden; background:#171e2b; border:1px solid #354155; border-radius:12px }
+.activity-heading,.activity-tabs { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; padding:.75rem 1.1rem; min-height:3rem; background:#1b2332; border-bottom:1px solid #354155; font-weight:600 }
+.activity-heading svg {color:#bba9ff}
+.activity-tabs button {display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .65rem;border:1px solid transparent;border-radius:7px;color:#cbd6e7;background:transparent}
+.activity-tabs button[aria-pressed=true] {background:#2d2943;color:#ede7ff;border-color:#59516e}
+.activity-body {padding:1.2rem 1.25rem;color:#d5dfec;line-height:1.55}
+.activity-body h2,.activity-body h3 {margin:1.2rem 0 .5rem;color:#f0f3fa;line-height:1.25}
+.activity-body h2:first-child {margin-top:0}
+.activity-body p,.activity-body li {margin:0 0 .65rem}
+.activity-body ol,.activity-body ul {padding-left:1.4rem}
+.activity-body a {color:#c6b9ff}
+.activity-body form {margin:1.3rem 0;padding-top:.2rem;border-top:1px solid #354155}
+.activity-body fieldset {border:0;margin:.5rem 0 1rem;padding:0}
+.activity-body legend {margin-bottom:.6rem}
+.activity-body input {accent-color:#baaaff}
+.activity-observation {display:flex;gap:.6rem;align-items:baseline;margin:.5rem 0}
+.activity-file {display:grid;gap:.4rem;margin:.5rem 0 1rem}
+.activity-file input {max-width:100%;color:#cfdaee}
+.activity-help,.activity-navigation {display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.1rem}
+.activity-navigation {justify-content:flex-end}
+.activity-table {max-width:100%;overflow:auto;margin:.8rem 0}
+.activity-table table {width:100%;font-size:.9rem;border-collapse:collapse;background:#121924}
+.activity-table td,.activity-table th {padding:.32rem .6rem;border:1px solid #374157;text-align:left}
+.activity-table th {color:#cfbfff}
+.activity-reference,.activity-feedback {border:1px solid #4a4668;border-radius:8px;background:#1c2333;padding:.8rem 1rem;margin-top:1rem}
+.activity-reference h3 {margin-top:0}
+.comparison-figures {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:.6rem}
+.comparison-figures figure {margin:0;min-width:0}
+.comparison-figures figcaption {font-size:.85rem;margin:.3rem 0}
+.comparison-figures img {width:100%;height:auto;display:block;border:1px solid #455168;border-radius:5px}
+@media (max-width:850px){.application-grid{grid-template-columns:minmax(0,1fr)}}

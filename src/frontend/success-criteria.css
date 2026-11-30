@@ -1,0 +1,35 @@
+.success-criteria {
+  margin: -8px 0 24px;
+  border: 1px solid #334a48;
+  border-radius: 9px;
+  background: #172729;
+  color: #ddf3ed;
+}
+.success-criteria summary {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 11px 14px;
+  cursor: pointer;
+  font-weight: 650;
+  list-style: none;
+}
+.success-criteria summary::-webkit-details-marker { display: none; }
+.success-criteria summary svg { color: #9bdeca; }
+.success-criteria .criteria-toggle { margin-left: auto; }
+.success-criteria[open] .criteria-toggle { transform: rotate(180deg); }
+.success-criteria ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 14px 12px;
+}
+.success-criteria li {
+  display: grid;
+  gap: 2px;
+  padding: 9px 0;
+  border-top: 1px solid #334643;
+  font-size: .88rem;
+  line-height: 1.45;
+}
+.success-criteria strong { color: #ade6d4; font-weight: 620; }
+.success-criteria li span { color: #d0dfdf; }

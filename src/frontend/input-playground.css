@@ -1,0 +1,31 @@
+.input-playground {
+  background: #171e2d;
+  color: #dce2f3;
+  border-block-end: 1px solid #323b50;
+}
+.input-playground summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .6rem .95rem;
+  font-weight: 650;
+  font-size: .88rem;
+  list-style: none;
+}
+.input-playground summary::-webkit-details-marker { display: none; }
+.input-playground summary svg:first-child { color: #baadfa; }
+.input-playground summary svg:last-child { margin-left: auto; }
+.input-playground[open] summary svg:last-child { transform: rotate(180deg); }
+.input-playground form {
+  padding: 0 .95rem .85rem;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .65rem;
+}
+.input-playground form p { margin: 0; grid-column: 1/-1; color:#bcc6d9; font-size:.86rem; }
+.input-playground label { display: grid; align-content: start; gap: .25rem; font-size: .8rem; font-weight: 650; }
+.input-playground input,.input-playground textarea { width:100%; min-width:0; border:1px solid #46526c; border-radius:5px; background:#101623; color:#eef0fa; padding:.5rem; font:inherit; }
+.input-playground form button { justify-self:start; grid-column:1/-1; }
+.lesson-studio .workspace-full .input-playground { flex-shrink:0; max-height:32vh; overflow:auto; }
+@media (max-width: 550px) { .input-playground form { grid-template-columns:minmax(0,1fr); } }

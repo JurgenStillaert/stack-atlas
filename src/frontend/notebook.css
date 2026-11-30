@@ -1,0 +1,30 @@
+.dialog:has(.lab-notebook) { width: min(620px, calc(100vw - 28px)); max-width: none; }
+.lab-notebook h2, .notebook-controls, .notebook-controls span { display: flex; gap: 8px; align-items: center; }
+.lab-notebook h2 svg { color: #bcaafa; }
+.lab-notebook h3 { color: #e0d8ff; margin: 16px 0 14px; }
+.lab-notebook label { color: #cdd5e7; display: block; margin-bottom: 8px; font-weight: 600; }
+.lab-notebook textarea {
+  width: 100%; resize: vertical; min-height: 110px; border: 1px solid #46536b;
+  border-radius: 7px; background: #101623; color: #ebedfa; padding: 12px; font: inherit; line-height: 1.6;
+}
+.notebook-controls { margin-top: 10px; flex-wrap: wrap; gap: 12px; }
+.notebook-controls span { font-size: .8rem; color: #b3c1d1; }
+.notebook-index { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; }
+.notebook-index li, .notebook-conflict { background: #1a2333; border: 1px solid #36435b; border-radius: 7px; padding: 12px; }
+.notebook-index .notebook-entry { display: block; width: 100%; background: transparent; border: 0; color: inherit; text-align: left; cursor: pointer; padding: 0; }
+.notebook-entry strong,.notebook-entry span,.notebook-entry small { display: block; }
+.notebook-entry strong { color: #d5c8ff; font-size: 1rem; }
+.notebook-entry span { color: #d4dbea; margin: 7px 0; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 5em; overflow: hidden; }
+.notebook-entry small { color: #a9b6ca; }
+.notebook-index .text-action, .notebook-back { margin-top: 8px; }
+.lab-notebook .text-action { color: #c6b6ff; }
+.lab-notebook .text-action:hover { color: #eee8ff; text-decoration: underline; }
+.notebook-conflict { margin: 12px 0; }
+.notebook-conflict p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.lesson-studio .notebook-trigger { margin: 10px 0 0; }
+.atlas-page-heading .notebook-trigger { margin-left: auto; }
+@media (max-width: 720px) {
+  .atlas-page-heading:has(.notebook-trigger) { flex-wrap: wrap; gap: .6rem; }
+  .atlas-page-heading:has(.notebook-trigger) h1 { width: 100%; }
+  .atlas-page-heading .notebook-trigger { margin-left: 0; }
+}

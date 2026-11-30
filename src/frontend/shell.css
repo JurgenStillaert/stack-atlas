@@ -1,0 +1,399 @@
+:root {
+  color-scheme: dark;
+  background: #0d111a;
+  color: #edf0f8;
+  font-size: 16px;
+  --atlas-rail-width: 216px;
+  --ink: #edf0f8;
+  --quiet: #a2adbf;
+  --line: #2a3343;
+  --paper: #141a25;
+  --forest: #b7a6fb;
+  --lime: #b5a3ff;
+}
+
+body {
+  background: #0d111a;
+}
+
+a {
+  color: #c3b3ff;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline-color: #bcaaff;
+}
+
+.atlas-rail {
+  position: fixed;
+  z-index: 5;
+  inset: 0 auto 0 0;
+  width: var(--atlas-rail-width);
+  height: 100dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0 14px 14px;
+  border-right: 1px solid #272e3c;
+  background: #10151f;
+}
+
+.atlas-brand-link {
+  display: flex;
+  min-height: 79px;
+  padding: 0 8px;
+  text-decoration: none;
+  align-items: center;
+}
+
+.atlas-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #f3f2fa;
+  font: 660 1.4rem/1 var(--display);
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+.atlas-mark {
+  width: 34px;
+  height: 34px;
+}
+.rail-nav {
+  display: grid;
+  gap: 4px;
+  margin-top: 27px;
+}
+.rail-label {
+  display: block;
+  margin: 0 10px 9px;
+  color: #96a1b2;
+  font-size: 0.69rem;
+  font-weight: 650;
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+}
+
+.rail-link,
+.rail-course-link,
+.account-button {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #b2bbcb;
+  font-size: 0.88rem;
+  font-weight: 550;
+}
+
+.rail-link {
+  width: 100%;
+  padding: 10px 11px;
+}
+.rail-link:hover,
+.rail-course-link:hover,
+.account-button:hover {
+  background: #1b2230;
+  color: #f1f3fa;
+}
+.rail-link.is-current {
+  border-color: #37314c;
+  background: #29253b;
+  color: #d1c3ff;
+}
+.rail-link.is-current svg {
+  color: #bca4ff;
+}
+.rail-course {
+  padding-top: 20px;
+  margin: 22px 0 16px;
+  border-top: 1px solid #272e3c;
+}
+.rail-course-link {
+  width: 100%;
+  padding: 10px;
+  line-height: 1.38;
+  font-size: 0.825rem;
+}
+.rail-course-link svg {
+  color: #87d7bc;
+}
+.rail-course-link.is-current {
+  color: #eff2f9;
+  background: #1a2230;
+}
+.rail-account {
+  margin-top: auto;
+  border-top: 1px solid #272e3c;
+  padding-top: 12px;
+}
+.account-button {
+  width: 100%;
+  padding: 6px 7px;
+}
+
+.workspace-content {
+  min-height: 100dvh;
+  margin-left: var(--atlas-rail-width);
+  min-width: 0;
+}
+.workspace-bar {
+  min-height: 59px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(24px, 2.5vw, 44px);
+  border-bottom: 1px solid #252e3c;
+  background: #10141e;
+}
+.workspace-location,
+.workspace-local {
+  display: flex;
+  align-items: center;
+}
+.workspace-location {
+  gap: 9px;
+  font-size: 0.8rem;
+}
+.workspace-location span,
+.workspace-local {
+  color: #a5aebf;
+}
+.workspace-location svg {
+  color: #667086;
+}
+.workspace-location strong {
+  color: #d3d9e6;
+  font-weight: 550;
+}
+.workspace-local {
+  gap: 7px;
+  font-size: 0.75rem;
+}
+.workspace-local svg {
+  color: #94a0b6;
+}
+.page {
+  width: min(calc(100% - 72px), 1440px);
+}
+.skip {
+  background: #c9baff;
+  color: #12121a;
+  border-radius: 4px;
+}
+
+.dialog {
+  border-color: #394457;
+  background: #151c28;
+  color: #eef0f8;
+  box-shadow: 0 20px 100px #0009;
+}
+.dialog::backdrop {
+  background: #03060cb3;
+  backdrop-filter: blur(4px);
+}
+.dialog h2 {
+  color: #f2f1f8;
+}
+.dialog .dialog-symbol {
+  background: #302944;
+  color: #c7b3ff;
+}
+.dialog .close {
+  color: #a9b1c0;
+}
+.dialog .close:hover {
+  color: #fff;
+  background: #242d3c;
+}
+.dialog .readiness input {
+  border: 1px solid #394557;
+  background: #0e141f;
+  color: #eef0f8;
+}
+.problem button {
+  color: #cbbcff;
+}
+.dialog .button.primary,
+.quiz-page .button.primary,
+.dialog .readiness button {
+  background: #b5a3ff;
+  border-color: #b5a3ff;
+  color: #171326;
+}
+.dialog .button.primary:hover,
+.quiz-page .button.primary:hover,
+.dialog .readiness button:hover {
+  background: #c8bbff;
+}
+.dialog .button.outline,
+.quiz-page .button.outline {
+  color: #d8dce8;
+  background: #1c2533;
+  border-color: #394557;
+}
+.dialog .readiness {
+  color: #e2e8f3;
+}
+.dialog .readiness .readiness-step {
+  color: #b4a6e5;
+}
+.dialog .readiness pre {
+  background: #0c111a;
+  color: #d8d3ff;
+  border: 1px solid #2a3548;
+}
+.dialog .readiness .readiness-feedback {
+  background: #202839;
+  color: #d6dbe6;
+}
+.dialog .readiness a {
+  color: #c1b1ff;
+}
+.dialog code {
+  overflow-wrap: anywhere;
+}
+.dialog pre code {
+  overflow-wrap: normal;
+}
+.problem {
+  color: #ffc6b8;
+  background: #352428;
+  border-color: #66404a;
+}
+.quiz-page h1 {
+  color: #eef0f8;
+  font-size: clamp(2.05rem, 3vw, 3rem);
+}
+.quiz-page .overline,
+.quiz-page .backlink {
+  color: #b7a6fb;
+}
+.quiz-page .section-line {
+  background: #b7a6fb;
+}
+.quiz-page .question-index {
+  color: #b6a5f5;
+}
+.quiz-page .choice {
+  background: #171e2b;
+  border-color: #333d50;
+  color: #dce1ed;
+}
+.quiz-page .choice.chosen {
+  background: #27273e;
+  border-color: #8d7ec5;
+}
+.quiz-page .choice input {
+  accent-color: #b7a6fb;
+}
+.quiz-page .answer-feedback.good {
+  color: #8dddbd;
+}
+.quiz-page .answer-feedback.review {
+  color: #fac591;
+}
+.quiz-page .quiz-result {
+  background: #202735;
+  border-color: #3b4659;
+}
+
+@media (max-width: 1100px) and (min-width: 851px) {
+  :root {
+    --atlas-rail-width: 190px;
+  }
+  .page {
+    width: calc(100% - 44px);
+  }
+}
+
+@media (max-width: 850px) {
+  .atlas-rail {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 12px;
+    padding: 0 max(16px, 3vw);
+    border: 0;
+    border-bottom: 1px solid #2b3241;
+    overflow: visible;
+  }
+  .atlas-brand-link {
+    min-height: 53px;
+    padding: 0;
+  }
+  .atlas-brand {
+    font-size: 1.2rem;
+    gap: 7px;
+  }
+  .atlas-mark {
+    width: 27px;
+    height: 27px;
+  }
+  .rail-nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    display: flex;
+    margin: 0;
+    gap: 0 16px;
+    flex-wrap: wrap;
+  }
+  .rail-label,
+  .rail-course,
+  .workspace-bar {
+    display: none;
+  }
+  .rail-link,
+  .rail-link.is-current {
+    width: auto;
+    padding: 8px 0 9px;
+    gap: 7px;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+  }
+  .rail-link.is-current {
+    border-bottom-color: #bca4ff;
+  }
+  .rail-account {
+    grid-column: 2;
+    grid-row: 1;
+    margin: auto 0;
+    border: 0;
+    padding: 0;
+  }
+  .account-button {
+    padding: 3px 0 3px 8px;
+    gap: 6px;
+    font-size: 0.8rem;
+  }
+  .workspace-content {
+    margin-left: 0;
+    min-height: calc(100dvh - 95px);
+  }
+  .page {
+    width: calc(100% - 32px);
+  }
+}
+.profile-choices {
+  display: grid;
+  gap: 0.5rem;
+}
+.profile-choices button {
+  overflow-wrap: anywhere;
+  justify-content: flex-start;
+}

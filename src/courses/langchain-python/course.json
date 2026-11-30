@@ -1,0 +1,339 @@
+{
+  "id": "langchain-python",
+  "version": "1.0.0",
+  "title": "LangChain in Python",
+  "readiness": "python",
+  "verifiedOn": "2026-11-30",
+  "runtime": "CPython 3.12.16",
+  "testedWith": {
+    "langchain": "1.5.2",
+    "langchain-core": "1.8.5",
+    "langchain-openai": "1.8.5",
+    "langchain-text-splitters": "1.2.0",
+    "langgraph": "1.2.24",
+    "langgraph-checkpoint": "4.3.2",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "langsmith": "0.16.3",
+    "numpy": "2.5.5",
+    "pydantic": "2.14.4"
+  },
+  "description": "Write the Python behind a help desk, from answering one question to looking things up and remembering a conversation.",
+  "prerequisites": [
+    "Write and call a Python function.",
+    "Use lists and dictionaries to represent data.",
+    "Import a module and recognize JSON objects and arrays.",
+    "Read a Python traceback and locate the failing line."
+  ],
+  "chapters": [
+    {
+      "id": "calling-a-chat-model",
+      "title": "Calling a chat model",
+      "level": "Foundations",
+      "lessons": [
+        {
+          "id": "inspect-a-message",
+          "skill": "Inspect a chat-model response",
+          "practiceFocus": "Inspect the returned object and find the text your caller needs.",
+          "inputs": [
+            "inspect_reply(model, 'Which desk?') → ('AIMessage', 'Desk B')"
+          ],
+          "title": "Meet your first chat model",
+          "kind": "lesson",
+          "objective": "Send one question and find the words in the reply.",
+          "explanation": [
+            "Imagine the ticket desk has a box where a traveller can ask “When does gate C open?” A chat model takes a message and produces a reply. LangChain gives your Python program a way to send the message and get that reply back.",
+            "In this first example `model` is a practice model. You give it an answer in advance so you can predict what will happen. The first two lines set it up for you. The line `reply = model.invoke(...)` sends the question to it and saves what comes back under the name `reply`.",
+            "A reply can carry several pieces of information. LangChain calls the whole reply an `AIMessage`. In this text-only example, `reply.content` means “the words inside this reply.” A station screen can display those words."
+          ],
+          "example": "from langchain_core.language_models.fake_chat_models import FakeListChatModel\nmodel = FakeListChatModel(responses=[\"Gate C opens at noon.\"])\n\nreply = model.invoke(\"When does gate C open?\")\nprint(type(reply).__name__)\nprint(reply.content)",
+          "task": "Finish a function that tells the ticket desk what came back. For the sample question it should give back two things together: the name `AIMessage` and the answer `Desk B`.",
+          "starter": "def inspect_reply(model, question):\n    reply = model.invoke(question)\n    message_type = type(reply).__name__\n    # TODO: Read the words inside this reply.\n    answer_text = \"\"\n    return message_type, answer_text\n",
+          "source": {
+            "label": "LangChain · Messages",
+            "url": "https://docs.langchain.com/oss/python/langchain/messages#ai-message"
+          },
+          "hints": [
+            "In the example, which print shows the words you would put on the screen?",
+            "A dot lets Python read a named part of an object. Here that part is called `content`.",
+            "Use `reply.content` as the value of `answer_text` and try Run again."
+          ],
+          "solution": "def inspect_reply(model, question):\n    message = model.invoke(question)\n    return type(message).__name__, message.content\n",
+          "exampleExplanation": [
+            "Click Run example. The first line of output is `AIMessage` because the first print asks Python for the name of the reply’s type. The second line is `Gate C opens at noon.` because the second print reads the words inside that reply."
+          ],
+          "taskSteps": [
+            "Find `inspect_reply` in the editor. The exercise supplies `model` and `question` when it calls this function. The first two lines inside already send the question and find the reply’s type.",
+            "Find `# TODO:`. Replace the empty string on the next line with the part of `reply` that holds its text. The last line already returns the two values as a pair.",
+            "Choose Run. With the question “Which desk?” you should see `('AIMessage', 'Desk B')`. Then choose Check exercise to try a different reply."
+          ],
+          "samplePreview": {
+            "questions": [
+              "Which desk?"
+            ],
+            "replies": [
+              "Desk B"
+            ]
+          },
+          "expectedResult": "Run shows the pair `('AIMessage', 'Desk B')`. The words come from this particular reply."
+        },
+        {
+          "id": "a-small-client",
+          "skill": "Return text through a model interface",
+          "practiceFocus": "Return the response text for two different questions.",
+          "inputs": [
+            "reply_text(model, 'Which platform?') → 'Platform 3'"
+          ],
+          "title": "Show the traveller the answer",
+          "kind": "lesson",
+          "objective": "Give the station screen a short piece of text it can display.",
+          "explanation": [
+            "A traveller asks “Which platform?” The screen needs the words “Platform 3”. In the previous lesson you found those words inside a model reply. This time you will pass them to another part of the app.",
+            "A Python function gives a name to a few steps so you can use them again. In `reply_text(model, question)`, `model` is the chat model to ask and `question` is what the traveller typed. Stack Atlas supplies both when you press Run.",
+            "Inside a function, `return` gives a value back to the code that called it. `print` shows a value in the output panel. The example uses both so you can see how the answer gets from a message to a screen."
+          ],
+          "example": "from langchain_core.language_models.fake_chat_models import FakeListChatModel\n\ndef screen_label(message):\n    return message.content\n\nmodel = FakeListChatModel(responses=[\"Platform 3\", \"08:45\"])\nfirst_reply = model.invoke(\"Which platform?\")\nprint(screen_label(first_reply))\nnext_reply = model.invoke(\"When does the train leave?\")\nprint(screen_label(next_reply))",
+          "task": "Finish `reply_text` so the station screen receives the words from the answer. The line that sends the question is already written.",
+          "starter": "def reply_text(model, question):\n    message = model.invoke(question)\n    # TODO: Give the screen the text inside message.\n    return None\n",
+          "source": {
+            "label": "LangChain · Chat models",
+            "url": "https://docs.langchain.com/oss/python/langchain/models#invoke"
+          },
+          "hints": [
+            "Read the return line in `screen_label`. What does it take out of a message?",
+            "Here the reply has the name `message`. Its `content` part holds the words.",
+            "Replace `return None` with `return message.content`."
+          ],
+          "solution": "def reply_text(model, question):\n    return model.invoke(question).content\n",
+          "exampleExplanation": [
+            "The first question gets a message holding `Platform 3`. `screen_label` opens that message, and its `return` sends the text back to `print`. The first line of output is `Platform 3`.",
+            "The second question gets the next prepared answer, so the second line is `08:45`. The same function works for both because it reads the message it receives."
+          ],
+          "taskSteps": [
+            "Locate `message = model.invoke(question)` in the editor. After that line, `message` holds the entire reply to this traveller’s question.",
+            "At `# TODO:`, replace `None` on the return line with the expression that reads the answer text from `message`. Use `screen_label` above as your example.",
+            "Choose Run. The sample asks “Which platform?” and should return `'Platform 3'`. Then choose Check exercise: a new question and a different reply should work with the same code."
+          ],
+          "samplePreview": {
+            "questions": [
+              "Which platform?"
+            ],
+            "replies": [
+              "Platform 3"
+            ]
+          },
+          "expectedResult": "For “Which platform?” the output shows `Returned: 'Platform 3'`. A new reply should change those words."
+        },
+        {
+          "id": "debug-the-request",
+          "skill": "Diagnose a hard-coded request",
+          "practiceFocus": "Check which question actually reaches the model on each call.",
+          "inputs": [
+            "answer_question(model, 'When does the train leave?') → 'At noon.'"
+          ],
+          "title": "Find the question that actually gets sent",
+          "kind": "lesson",
+          "objective": "Fix a desk that keeps sending the same question.",
+          "explanation": [
+            "Suppose every traveller hears “Track 4,” even when someone asks what time the desk closes. One place to investigate is the outgoing question. If the program sends an old question, a plausible answer can hide the mistake.",
+            "A value written directly in a program, like `\"Which track?\"`, stays the same each time that line runs. A function parameter, like `question`, receives the current caller’s value. To debug this mistake, compare what the traveller typed with what the program actually sends."
+          ],
+          "example": "def announce(destination):\n    printed_destination = \"York\"\n    return \"Next train: \" + printed_destination\n\nprint(announce(\"Leeds\"))\nprint(announce(\"Bath\"))",
+          "task": "Repair the outgoing question in `answer_question`. The desk must send the current traveller’s exact words once and return the answer text.",
+          "starter": "def answer_question(model, question):\n    # TODO: Use the question this traveller supplied.\n    outgoing_question = \"When does the help desk open?\"\n    return model.invoke(outgoing_question).content\n",
+          "source": {
+            "label": "LangChain · Testing with a fake chat model",
+            "url": "https://docs.langchain.com/oss/python/langchain/test/unit-testing#return-plain-text-with-fakelistchatmodel"
+          },
+          "hints": [
+            "What name holds the question when the function starts?",
+            "A name in quotation marks is text. An unquoted parameter name reads the value supplied on this call.",
+            "Assign `question` to `outgoing_question`."
+          ],
+          "solution": "def answer_question(model, question):\n    response = model.invoke(question)\n    return response.content\n",
+          "exampleExplanation": [
+            "Both lines say `Next train: York`. The caller first supplies Leeds and then Bath, but the function always reads the quoted word `York`. Reading `destination` inside the function would use the city supplied on each call."
+          ],
+          "taskSteps": [
+            "Choose Check exercise before editing. Read the expected question and the question the model actually received. The prepared answer can look sensible even when those questions differ.",
+            "At `# TODO:`, replace the fixed question in quotation marks with the function parameter that holds this traveller’s question. Leave the call and the text extraction in place.",
+            "Choose Check exercise again. Both different questions should now reach the model exactly as supplied."
+          ],
+          "samplePreview": {
+            "questions": [
+              "When does the train leave?"
+            ],
+            "replies": [
+              "At noon."
+            ]
+          },
+          "expectedResult": "Both checks show the traveller’s own question reached the model. Run returns the provided reply text."
+        },
+        {
+          "id": "support-preview",
+          "skill": "Validate a support-ticket input",
+          "practiceFocus": "Try a blank ticket and confirm that the model receives no call.",
+          "inputs": [
+            "support_preview(model, '  Status?  ') → {'question': 'Status?', 'answer': 'Ready.'}",
+            "support_preview(model, '   ') → None"
+          ],
+          "title": "Make a preview for the ticket desk",
+          "kind": "lesson",
+          "objective": "Put a question beside its answer and skip an empty request.",
+          "explanation": [
+            "The ticket clerk wants to see what the traveller asked alongside the suggested reply. A Python dictionary lets the clerk’s screen find each piece by name: the key `question` holds the request and the key `answer` holds the reply.",
+            "A traveller might submit only spaces. The string method `strip()` removes spaces from the ends, so `'  Platform?  '` becomes `'Platform?'` and `'   '` becomes `''`. Once the cleaned question is empty, there is nothing to ask. The function can return `None`, Python’s value for “no preview”."
+          ],
+          "example": "raw_question = \"  Is the desk open?  \"\ncleaned_question = raw_question.strip()\npreview = {\"question\": cleaned_question, \"answer\": \"Until six.\"}\nprint(preview)",
+          "task": "Finish `support_preview` so a clerk sees a cleaned question beside its reply. An empty entry should produce no preview and make no model call.",
+          "starter": "def support_preview(model, question):\n    # TODO: Remove spaces from the two ends of question.\n    cleaned = \"\"\n    if not cleaned:\n        return None\n\n    reply = model.invoke(cleaned)\n    # TODO: Return the cleaned question and the reply text in a dictionary.\n    return {}\n",
+          "source": {
+            "label": "LangChain · Chat model invocation",
+            "url": "https://docs.langchain.com/oss/python/langchain/models#invoke"
+          },
+          "hints": [
+            "Try `strip()` on a question with spaces before and after it.",
+            "The early `return None` should run before the model is asked anything.",
+            "Use the keys from the example, with `cleaned` and `reply.content` as their values."
+          ],
+          "solution": "def support_preview(model, question):\n    cleaned = question.strip()\n    if not cleaned:\n        return None\n    answer = model.invoke(cleaned)\n    return {\"question\": cleaned, \"answer\": answer.content}\n",
+          "exampleExplanation": [
+            "The printed dictionary is `{'question': 'Is the desk open?', 'answer': 'Until six.'}`. The spaces at the ends of the question have disappeared. This small example uses a written answer so you can inspect the two keys. Your exercise will get the answer from the practice model."
+          ],
+          "taskSteps": [
+            "At the first `# TODO:`, replace the empty string with the result of stripping the traveller’s question. Read the guard just below: it returns `None` immediately if the cleaned value is empty.",
+            "The next line already asks the model using the cleaned wording. At the second `# TODO:`, replace the empty dictionary with two entries: `question` for the cleaned wording and `answer` for the reply text.",
+            "Choose Run for the sample `'  Status?  '`. Then choose Check exercise to try valid questions, spaces and a completely empty entry."
+          ],
+          "samplePreview": {
+            "questions": [
+              "  Status?  "
+            ],
+            "replies": [
+              "Ready."
+            ]
+          },
+          "expectedResult": "Run shows `{'question': 'Status?', 'answer': 'Ready.'}`. A blank request returns `None` before the model is called."
+        },
+        {
+          "id": "transcript-workshop",
+          "skill": "Build an ordered transcript",
+          "practiceFocus": "Run a transcript with a blank and a repeated question and check the call order.",
+          "inputs": [
+            "build_transcript(model, [' Open? ', '', 'Open?']) → [{'question': 'Open?', 'answer': 'Yes'}, {'question': 'Open?', 'answer': 'Until noon'}]"
+          ],
+          "title": "Keep a record of a whole shift",
+          "kind": "assignment",
+          "objective": "Build an ordered list of questions and answers for the next clerk.",
+          "explanation": [
+            "At the end of a shift, the next clerk needs a transcript: a record of what each traveller asked and what the desk answered. In the last exercise you made one dictionary for one traveller. Now you will collect those dictionaries in a list, in arrival order.",
+            "An empty line means nobody asked a question. Two identical questions mean two people asked. Keep both requests and ask the model separately for each one. A Python list keeps repeats, and `append` adds one more item at the end."
+          ],
+          "example": "questions = [\"  Platform?  \", \"   \", \"Platform?\"]\nclean_questions = []\nfor question in questions:\n    cleaned = question.strip()\n    if cleaned:\n        clean_questions.append(cleaned)\n\nprint(clean_questions)",
+          "task": "Build the shift transcript in `build_transcript`. Return one question-and-answer dictionary for each nonblank question and an empty list when there are none.",
+          "starter": "def build_transcript(model, questions):\n    rows = []\n    for question in questions:\n        # TODO: Clean this question and skip it if it is blank.\n        # TODO: Ask the model and append one question-and-answer row.\n        pass\n    return rows\n",
+          "source": {
+            "label": "LangChain · Models and messages",
+            "url": "https://docs.langchain.com/oss/python/langchain/messages#basic-usage"
+          },
+          "hints": [
+            "Listen for two distinct events: an empty submission and a repeated real question. Only the empty one is skipped.",
+            "Inside the loop, `continue` moves to the next input. Put it after the test for an empty cleaned string.",
+            "Ask with `model.invoke(cleaned)` and append one dictionary with `question` and `answer` to `rows`."
+          ],
+          "solution": "def build_transcript(model, questions):\n    rows = []\n    for question in questions:\n        cleaned = question.strip()\n        if cleaned:\n            response = model.invoke(cleaned)\n            rows.append({\"question\": cleaned, \"answer\": response.content})\n    return rows\n",
+          "exampleExplanation": [
+            "The output is `['Platform?', 'Platform?']`. The loop visits three entries. The middle one becomes empty and is skipped. Each of the two remaining entries is added. For the assignment, collect a question-and-answer dictionary at that same point in the loop."
+          ],
+          "taskSteps": [
+            "The editor starts with an empty result list and a loop. At the first `# TODO:`, clean the current question and skip the rest of this turn if it is blank.",
+            "At the second `# TODO:`, ask the model once for this cleaned question and append one dictionary to `rows`. Use the same `question` and `answer` keys as the desk preview.",
+            "Run the sample with two copies of “Open?” and a blank entry in between. Check that the answers are “Yes” and “Until noon” in that order. Then choose Check exercise to try a shift with no questions."
+          ],
+          "samplePreview": {
+            "questions": [
+              " Open? ",
+              "",
+              "Open?"
+            ],
+            "replies": [
+              "Yes",
+              "Until noon"
+            ]
+          },
+          "expectedResult": "The sample produces two rows with the question `Open?`. Their answers are `Yes` and `Until noon`, in that order."
+        }
+      ],
+      "introduction": "A traveller asks a question at the station. Follow it from a Python string to a model reply, then turn that reply into text the station can display. By the end you can keep a record of several questions and answers."
+    }
+  ],
+  "quiz": {
+    "passMark": 3,
+    "questions": [
+      {
+        "id": "message-shape",
+        "skill": "Read a model response",
+        "practiceLesson": "inspect-a-message",
+        "prompt": "A chat model returns an AIMessage whose content is \"Platform 3\". What should a client return if its contract promises a text-only label?",
+        "options": [
+          "The whole AIMessage",
+          "The string stored in its content field",
+          "The model instance",
+          "The class name AIMessage"
+        ],
+        "answer": 1,
+        "explanation": "The label expects the response text. The AIMessage also contains metadata, and its class name identifies only the object type."
+      },
+      {
+        "id": "scripted-answer",
+        "skill": "Trace the outgoing request",
+        "practiceLesson": "debug-the-request",
+        "prompt": "A fake chat model returns the expected boarding time for every input. Which check reveals whether your client forwards the question?",
+        "options": [
+          "Check that the displayed answer is nonempty",
+          "Repeat one question until the wording changes",
+          "Inspect the messages received by the model for two distinct inputs",
+          "Switch to a paid model and compare spelling"
+        ],
+        "answer": 2,
+        "explanation": "A scripted reply can hide an incorrect request. Checking the model's received messages against the original inputs exposes a fixed question."
+      },
+      {
+        "id": "blank-question",
+        "skill": "Validate input before invoking",
+        "practiceLesson": "support-preview",
+        "prompt": "A preview must skip blank questions without spending tokens. Where should the blank-input check happen?",
+        "options": [
+          "After printing the reply",
+          "After the model call but before returning",
+          "Inside the browser only",
+          "After stripping the input and before invoking the model"
+        ],
+        "answer": 3,
+        "explanation": "Cleaning and validating input before dispatch makes the no-call behavior hold for every caller, including local scripts."
+      },
+      {
+        "id": "transfer-model",
+        "skill": "Swap models through one interface",
+        "practiceLesson": "a-small-client",
+        "prompt": "You want the same client to work with a scripted model and a live model. Which design supports both?",
+        "options": [
+          "Accept a model parameter and call its invoke method",
+          "Construct a fixed fake model in each client function",
+          "Store a canned answer in the client",
+          "Require a provider key for all checks"
+        ],
+        "answer": 0,
+        "explanation": "Both models support the chat model interface. Supplying one through a parameter keeps the client usable in both environments."
+      }
+    ]
+  },
+  "introduction": [
+    "Imagine a traveller types “Which platform?” into a station app. The app needs a way to send that question to a chat model, a program that produces replies to messages. LangChain is a Python library: it gives you ready-made code for talking to a model and using its answer in your own program.",
+    "You will build the piece between the question box and the answer on the screen. Later you will let the program look up a fact in a handbook and show where it found it. In the first lessons the model gives prepared answers on your computer, so you can see exactly what each line does."
+  ],
+  "learningPath": [
+    "Send one question and display the words in the reply.",
+    "Give the help desk a conversation history, tools it can call, and documents it can search.",
+    "Test how the help desk behaves when an answer is missing, a customer asks for a change, or work is interrupted."
+  ]
+}

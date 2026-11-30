@@ -1,0 +1,146 @@
+{
+  "inspect-a-message": {
+    "criteria": [
+      [
+        "Question",
+        "Ask the supplied model the question once."
+      ],
+      [
+        "Answer",
+        "Return a pair with the reply’s type name first and its text second. A new reply changes the second value."
+      ]
+    ],
+    "prediction": {
+      "prompt": "Which two lines will the worked example print, in order?",
+      "options": [
+        [
+          "str, then the response text",
+          "The print call asks for the type of the full response. LangChain wraps reply text in a message object."
+        ],
+        [
+          "AIMessage, then the response text",
+          "The first line inspects the returned object. The second reads that object's content, which in this example is a string."
+        ],
+        [
+          "The question, then the response text",
+          "The question is passed into invoke(). Neither print statement prints the input."
+        ]
+      ],
+      "answer": 1
+    }
+  },
+  "a-small-client": {
+    "criteria": [
+      [
+        "Question",
+        "Use the question passed into the function and ask once."
+      ],
+      [
+        "Answer",
+        "If the reply says “Platform 3”, the value returned to the screen is “Platform 3”. If it says “08:45”, return “08:45”."
+      ]
+    ],
+    "prediction": {
+      "prompt": "What does the station screen print for the two calls?",
+      "options": [
+        [
+          "Platform 3 twice",
+          "Each call to this practice model takes the next answer from the list."
+        ],
+        [
+          "Only 08:45",
+          "There are two print lines. The first displays the answer to the platform question."
+        ],
+        [
+          "Platform 3, followed by 08:45",
+          "The model returns the answers in order. Each print receives the text from the corresponding message."
+        ]
+      ],
+      "answer": 2
+    }
+  },
+  "debug-the-request": {
+    "criteria": [
+      [
+        "Reproduce",
+        "Run both provided requests. Compare what the model received with each caller’s question."
+      ],
+      [
+        "Repair",
+        "Send each caller’s question unchanged on its own model call."
+      ],
+      [
+        "Regression",
+        "Both the original and a new question must return the corresponding response text."
+      ]
+    ],
+    "prediction": {
+      "prompt": "What will the two station announcements say?",
+      "options": [
+        [
+          "Next train: York twice",
+          "The body reads the written value York on both calls."
+        ],
+        [
+          "Next train: Leeds, then Next train: Bath",
+          "The calls supply Leeds and Bath, but the function never uses the destination parameter."
+        ],
+        [
+          "Next train: Bath twice",
+          "Each function call runs separately and selects the same written destination, York."
+        ]
+      ],
+      "answer": 0
+    }
+  },
+  "support-preview": {
+    "criteria": [
+      [
+        "Clean input",
+        "With “  Is it open?  ” the model receives “Is it open?” once."
+      ],
+      [
+        "Blank ticket",
+        "A whitespace-only question returns None and makes zero model calls."
+      ],
+      [
+        "Display data",
+        "Return the cleaned question and the reply text under the question and answer keys."
+      ]
+    ],
+    "prediction": {
+      "prompt": "What does the final line in the worked example print?",
+      "options": [
+        [
+          "Only the arrival time",
+          "The program prints preview, which contains both the question and the answer."
+        ],
+        [
+          "A dictionary containing the cleaned question and the answer",
+          "The code stores both values under named keys and prints the whole dictionary."
+        ],
+        [
+          "An empty question",
+          "Removing spaces at the ends leaves the words of the question intact."
+        ]
+      ],
+      "answer": 1
+    }
+  },
+  "transcript-workshop": {
+    "criteria": [
+      [
+        "Order",
+        "Keep each nonblank request in its original order, including repeated questions."
+      ],
+      [
+        "Blank entries",
+        "Skip whitespace-only entries entirely. An empty input list produces an empty output list."
+      ],
+      [
+        "Transcript",
+        "Produce one dictionary per retained question. Its question is cleaned and its answer comes from that model call."
+      ]
+    ]
+  }
+}

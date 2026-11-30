@@ -1,0 +1,19 @@
+.skill-evidence { margin:28px 0 20px; padding:20px; color:#e9edf7; background:#151c28; border:1px solid #30394a; border-radius:12px; }
+.skill-evidence header { display:flex; justify-content:space-between; gap:14px; align-items:center; margin-bottom:15px; }
+.skill-evidence h2 { font:650 1.35rem/1.25 var(--display); margin:0; }
+.skill-evidence header p { margin:6px 0 0; color:#b3bfd2; font-size:.92rem; }
+.evidence-filter { display:flex; align-items:center; gap:8px; font-size:.9rem; color:#b6c0cf; }
+.evidence-filter select { color:#e0d8ff; background:#23283a; border:1px solid #465069; padding:.48rem .6rem; border-radius:6px; font:inherit; }
+.skill-evidence ul { list-style:none; padding:0; margin:0; }
+.skill-evidence li { display:grid; grid-template-columns:minmax(0,1fr) minmax(175px,.65fr) auto; gap:16px; align-items:center; padding:12px 0; border-top:1px solid #2c3547; }
+.evidence-name { display:grid; gap:3px; }
+.evidence-name strong { font-size:.96rem; font-weight:600; }
+.evidence-name small { color:#aeb9cc; font-size:.8rem; }
+.evidence-status { display:inline-flex; align-items:center; gap:7px; color:#a7b0c3; font-size:.86rem; }
+.evidence-status.independent {color:#97e8c7;} .evidence-status.assisted {color:#bfaeff;} .evidence-status.practice {color:#ebcb9e;}
+.skill-evidence li button { display:inline-flex; gap:6px; align-items:center; color:#c4b6ff; background:transparent; border:0; padding:.4rem; font-size:.85rem; }
+.evidence-legend { border-top:1px solid #2c3547; padding-top:12px; }
+.evidence-legend summary { color:#bdc7da; cursor:pointer; display:flex; align-items:center; gap:6px; font-size:.86rem; }
+.evidence-legend p,.evidence-empty { color:#aebacf; line-height:1.5; font-size:.88rem; }
+@media(max-width:760px){.skill-evidence{padding:15px}.skill-evidence header{align-items:flex-start;flex-wrap:wrap}.skill-evidence li{grid-template-columns:1fr auto;gap:5px}.evidence-status{grid-row:2}.skill-evidence li button{grid-column:2;grid-row:1 / 3}}
+

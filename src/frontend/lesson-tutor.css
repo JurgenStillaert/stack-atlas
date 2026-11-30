@@ -1,0 +1,85 @@
+.lesson-studio .pane-label:has(.lesson-pane-options) {
+  flex-wrap: wrap;
+  padding: 5px 12px;
+  gap: 4px 9px;
+}
+.lesson-pane-options, .tutor-choices, .tutor-send-row, .tutor-speaker, .tutor-heading {
+  display: flex;
+  align-items: center;
+}
+.lesson-pane-options { gap: 2px; flex-wrap: wrap; }
+.lesson-pane-options button, .tutor-choices button, .tutor-form button, .tutor-connection button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  border-radius: 7px;
+  font: 600 .84rem/1.2 "DM Sans", sans-serif;
+}
+.lesson-pane-options button {
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  color: #c0c8db;
+  background: transparent;
+}
+.lesson-pane-options button[aria-pressed="true"] {
+  color: #e5ddff;
+  background: #2c2c44;
+  border-color: #44415f;
+}
+.lesson-pane-options button:hover, .tutor-choices button:not(:disabled):hover { background: #34344e; }
+.lesson-tutor { min-width: 0; padding: 19px; color: #e9ecf7; }
+.lesson-tutor[hidden], .lesson-studio .instruction-copy[hidden] { display: none; }
+.tutor-heading { align-items: flex-start; gap: 12px; }
+.tutor-symbol {
+  display: grid; place-items: center; flex: 0 0 38px; height: 38px;
+  border-radius: 10px; color: #c7b8ff; background: #2c2944; border: 1px solid #4c446a;
+}
+.tutor-heading h2 { margin: 0 0 3px; font-size: 1.35rem; line-height: 1.2; letter-spacing: -.035em; }
+.tutor-heading p, .tutor-connection p { margin: 0; color: #b6c1d5; line-height: 1.45; font-size: .88rem; }
+.tutor-help { margin: 20px 0 17px; }
+.tutor-help h3, .tutor-form > label { display: block; font-size: .86rem; font-weight: 650; margin: 0 0 8px; }
+.tutor-choices { gap: 6px; flex-wrap: wrap; }
+.tutor-choices button {
+  padding: 7px 9px; min-height: 36px; background: #20283a;
+  border: 1px solid #424d64; color: #e3e5f4;
+}
+.tutor-choices svg { color: #c1b1fa; }
+.tutor-log { max-height: min(46vh, 380px); overflow: auto; scrollbar-color: #4b5870 #161d2a; }
+.tutor-log:not(:empty) { margin: 0 0 15px; padding: 0 2px; }
+.tutor-turn + .tutor-turn { margin-top: 15px; }
+.tutor-prompt strong, .tutor-speaker { font-size: .77rem; color: #c0b1fb; }
+.tutor-speaker { gap: 6px; }
+.tutor-prompt p, .tutor-reply p {
+  margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .91rem; line-height: 1.5;
+}
+.tutor-prompt { padding: 2px 1px 8px; }
+.tutor-reply { padding: 11px 13px; background: #1d2535; border: 1px solid #38435a; border-radius: 9px; }
+.tutor-reply code { color: #ded4ff; background: #141a29; font: .89em/1.5 Consolas, monospace; padding: .08em .24em; border-radius: 3px; }
+.tutor-reply pre {
+  margin: 8px 0 0; padding: 10px; max-width: 100%; overflow-x: auto;
+  color: #e5eafa; background: #101622; border: 1px solid #323c51; border-radius: 6px;
+}
+.tutor-reply pre code { background: transparent; padding: 0; font-size: .84rem; }
+.tutor-reply .tutor-notice, .tutor-wait { font-size: .83rem; color: #c4cddd; }
+.tutor-form textarea {
+  display: block; width: 100%; min-height: 70px; resize: vertical;
+  color: #f0f2fa; background: #101722; border: 1px solid #4b5770; border-radius: 8px;
+  padding: 10px 11px; font: inherit; font-size: .92rem; line-height: 1.5;
+}
+.tutor-form textarea::placeholder { color: #9ba8bf; }
+.tutor-send-row { gap: 8px 12px; justify-content: space-between; flex-wrap: wrap; margin-top: 8px; }
+.tutor-attach { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; font-size: .8rem; color: #bdc8dc; cursor: pointer; }
+.tutor-attach input { width: 15px; height: 15px; margin: 0; accent-color: #bfaafa; }
+.tutor-form button { padding: 8px 12px; min-height: 36px; background: #c4b4ff; color: #201937; border: 1px solid #c4b4ff; }
+.tutor-form button:disabled, .tutor-choices button:disabled { opacity: .6; cursor: default; }
+.tutor-connection { border-top: 1px solid #333d51; margin-top: 14px; padding-top: 11px; }
+.tutor-connection p { font-size: .81rem; }
+.tutor-connection button { margin-top: 3px; min-height: 32px; padding: 4px 0; color: #c8b9ff; background: transparent; border: 0; }
+.tutor-error { margin: 9px 0 0; color: #ffc1ac; font-size: .87rem; }
+@media (max-width: 560px) {
+  .lesson-studio .pane-label:has(.lesson-pane-options) { padding: 5px 8px; }
+  .lesson-tutor { padding: 14px; }
+  .tutor-log { max-height: 55vh; }
+}

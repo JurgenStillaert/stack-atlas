@@ -1,0 +1,13 @@
+.readiness { color: #1d302a; }
+.readiness h2 { font-size: 1.65rem; line-height: 1.15; margin: 0 2rem 1.1rem 0; }
+.readiness .readiness-step { font-weight: 650; margin: 0 0 .5rem; color: #40574d; }
+.readiness pre { background: #162722; color: #f0f7ec; padding: 1rem; border-radius: .5rem; overflow: auto; font-size: .86rem; line-height: 1.6; }
+.readiness label, .readiness input { display: block; margin: .8rem 0; }
+.readiness input { width: 100%; font: inherit; background: white; color: #18291e; padding: .65rem; border: 1px solid #80938a; border-radius: .4rem; }
+.readiness button { background: #1c493d; color: white; border: 0; border-radius: .4rem; padding: .65rem 1rem; font: inherit; font-weight: 600; cursor: pointer; }
+.readiness button:disabled { opacity: .55; cursor: default; }
+.readiness .readiness-feedback { background: #edf2ed; padding: .8rem; margin: .8rem 0; border-radius: .35rem; line-height: 1.5; }
+.readiness a { color: #165543; text-decoration: underline; }
+.readiness-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+.readiness ul { list-style: none; padding: 0; }
+.readiness li { display: flex; flex-direction: column; padding-block: .6rem; }

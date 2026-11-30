@@ -1,0 +1,353 @@
+{
+  "id": "libreoffice-calc",
+  "version": "1.0.0",
+  "courseType": "application",
+  "title": "LibreOffice Calc · Dispatch desk",
+  "description": "Use Calc to sort, filter and deliver a real CSV handoff.",
+  "runtime": "LibreOffice Calc on your computer",
+  "verifiedOn": "2026-11-30",
+  "introduction": [
+    "Take the role of a dispatcher organizing a week of field visits. Download the exercise files, work in LibreOffice Calc on your own computer, and check the results in Stack Atlas."
+  ],
+  "learningPath": [
+    "Rank jobs without breaking the relationship between rows.",
+    "Inspect one team’s records, then restore the table.",
+    "Deliver a CSV handoff someone else can open."
+  ],
+  "prerequisites": [
+    "Have LibreOffice Calc installed and know how to open and save a file.",
+    "Recognize column headings, rows and cell addresses such as A1."
+  ],
+  "chapters": [
+    {
+      "id": "dispatch-desk",
+      "title": "A dispatch desk in Calc",
+      "level": "Foundations",
+      "outcome": "Produce a ranked handoff from a mixed-team dispatch list.",
+      "introduction": "Work through the sort and filter lessons, take the quiz and deliver the final handoff.",
+      "lessons": [
+        {
+          "kind": "lesson",
+          "id": "sort-field-jobs",
+          "title": "Sort a dispatch list",
+          "skill": "Sort complete records by a numeric column",
+          "objective": "Rank jobs by the number of visits while keeping each job and team together.",
+          "explanation": [
+            "A dispatcher needs the busiest site first. Each row represents one job. Sorting a single column can attach a visit count to the wrong job. Selecting the whole table keeps the cells in each record together.",
+            "For example, if the original row pairs J-14 with North and 8, that combination should still exist after sorting. The position of the row can change."
+          ],
+          "task": "Give the dispatcher a CSV with all four jobs sorted from most visits to fewest.",
+          "taskSteps": [
+            "Download the starter CSV. Open it in Calc and confirm that the import preview shows three columns. If needed, select comma as the separator.",
+            "Select A1:C5. Choose Data → Sort. Indicate that the range contains column labels, select Visits as the first sort key and choose Descending.",
+            "Use File → Save As and choose Text CSV. Save a new UTF-8 CSV and upload that copy here."
+          ],
+          "source": {
+            "label": "LibreOffice Help · Sort",
+            "url": "https://help.libreoffice.org/latest/en-US/text/scalc/01/12030000.html"
+          },
+          "hints": [
+            "Look at the units in the Visits column. Which number belongs in the first data row?",
+            "Select all three columns together. In the Sort dialog, check the header option so the column names stay at the top."
+          ],
+          "solution": "Select A1:C5, identify row 1 as column headers and sort the range by Visits descending. Read the Job column from the top. It should show J-21, J-03, J-14, J-18.",
+          "practiceFocus": "Check whether each job kept its original team and visit count.",
+          "activity": {
+            "type": "csv-table",
+            "application": "LibreOffice Calc",
+            "criteria": [
+              "Keep all three column headings in their original order.",
+              "Keep every complete job record and sort Visits from largest to smallest."
+            ],
+            "starterFile": {
+              "name": "dispatch.csv",
+              "rows": [
+                [
+                  "Job",
+                  "Team",
+                  "Visits"
+                ],
+                [
+                  "J-14",
+                  "North",
+                  "8"
+                ],
+                [
+                  "J-21",
+                  "West",
+                  "19"
+                ],
+                [
+                  "J-03",
+                  "North",
+                  "12"
+                ],
+                [
+                  "J-18",
+                  "East",
+                  "4"
+                ]
+              ]
+            },
+            "referenceFile": {
+              "name": "dispatch-sorted.csv",
+              "rows": [
+                [
+                  "Job",
+                  "Team",
+                  "Visits"
+                ],
+                [
+                  "J-21",
+                  "West",
+                  "19"
+                ],
+                [
+                  "J-03",
+                  "North",
+                  "12"
+                ],
+                [
+                  "J-14",
+                  "North",
+                  "8"
+                ],
+                [
+                  "J-18",
+                  "East",
+                  "4"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "kind": "lesson",
+          "id": "filter-the-team",
+          "title": "Inspect one team’s work",
+          "skill": "Filter a table and restore every record",
+          "objective": "Use a reversible filter to focus on one team’s jobs.",
+          "explanation": [
+            "A dispatcher wants a temporary North-only view but will need the other teams again. AutoFilter lets the user change which records are visible. Each heading gets a drop-down menu.",
+            "Look at the row numbers after applying the filter. Gaps tell you that rows are hidden. Save a spreadsheet as an ODS file if you want to preserve the interactive filter settings."
+          ],
+          "task": "Show North’s jobs, identify them, then restore the full list in Calc.",
+          "taskSteps": [
+            "Open a fresh copy of the starter file. Select A1:C5 and choose Data → AutoFilter.",
+            "Use the Team column’s drop-down to show North. Read the job IDs and compare them with the first two checklist items.",
+            "Choose All in the filter again. Check the restored data and record your review below."
+          ],
+          "source": {
+            "label": "LibreOffice Help · Applying AutoFilter",
+            "url": "https://help.libreoffice.org/latest/en-US/text/scalc/guide/autofilter.html"
+          },
+          "hints": [
+            "The drop-down to use sits above values such as North and West.",
+            "Choose North in Team. Follow the row numbers down the sheet. Choose All to bring the other records back."
+          ],
+          "solution": "The North view shows J-14 (8 visits) and J-03 (12 visits). Restoring All brings back the West and East rows and all four jobs are visible again.",
+          "activity": {
+            "type": "checklist",
+            "referenceAsset": {"path": "north-view.png", "label": "Filtered North jobs with the original sheet row numbers"},
+            "application": "LibreOffice Calc",
+            "criteria": [
+              "My filtered sheet shows J-14 and J-03.",
+              "Only North appears in Team while the filter is active.",
+              "After choosing All, I can see all four original jobs again."
+            ],
+            "starterFile": {
+              "name": "dispatch-for-filtering.csv",
+              "rows": [
+                [
+                  "Job",
+                  "Team",
+                  "Visits"
+                ],
+                [
+                  "J-14",
+                  "North",
+                  "8"
+                ],
+                [
+                  "J-21",
+                  "West",
+                  "19"
+                ],
+                [
+                  "J-03",
+                  "North",
+                  "12"
+                ],
+                [
+                  "J-18",
+                  "East",
+                  "4"
+                ]
+              ]
+            },
+            "referenceFile": {
+              "name": "north-visible-rows.csv",
+              "rows": [
+                [
+                  "Job",
+                  "Team",
+                  "Visits"
+                ],
+                [
+                  "J-14",
+                  "North",
+                  "8"
+                ],
+                [
+                  "J-03",
+                  "North",
+                  "12"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "kind": "assignment",
+          "id": "west-handoff",
+          "title": "Prepare the West handoff",
+          "skill": "Deliver a sorted subset as a portable file",
+          "objective": "Turn a fresh all-team list into a ranked CSV handoff for one team.",
+          "explanation": [
+            "The West team works from its own list. They will import your CSV into another tool. A filter stored in an open workbook only describes what is visible on your screen. The delivered file should contain exactly the records this team needs.",
+            "Open the finished CSV again before sending it. That shows you what the recipient will actually receive."
+          ],
+          "task": "Deliver just the West records in descending order of Visits, with the three original headings.",
+          "taskSteps": [
+            "Download the new rota and identify the rows for West.",
+            "Build a separate sheet containing the headings and only the West rows. Sort the complete records by Visits descending.",
+            "Export the handoff sheet as UTF-8 Text CSV. Reopen the exported file to check the contents, then submit it here."
+          ],
+          "source": {
+            "label": "LibreOffice Help · Opening and saving CSV files",
+            "url": "https://help.libreoffice.org/latest/en-US/text/scalc/guide/csv_files.html"
+          },
+          "hints": [
+            "Reopen the exported file separately. Do East or North appear anywhere in it?",
+            "The West team has three jobs. Preserve their complete rows and compare their Visits values before exporting."
+          ],
+          "solution": "Collect the three West rows and sort them by Visits descending. Their job IDs in order are K-34, K-02, K-16. Make the sheet with those rows active before saving as Text CSV.",
+          "practiceFocus": "Check the exported sheet includes only West records and retains each job’s original visit count.",
+          "activity": {
+            "type": "csv-table",
+            "application": "LibreOffice Calc",
+            "criteria": [
+              "Include all and only West jobs, with the original headings.",
+              "Sort the complete records from highest Visits to lowest."
+            ],
+            "starterFile": {
+              "name": "friday-rota.csv",
+              "rows": [
+                [
+                  "Job",
+                  "Team",
+                  "Visits"
+                ],
+                [
+                  "K-41",
+                  "East",
+                  "7"
+                ],
+                [
+                  "K-02",
+                  "West",
+                  "13"
+                ],
+                [
+                  "K-16",
+                  "West",
+                  "6"
+                ],
+                [
+                  "K-29",
+                  "North",
+                  "11"
+                ],
+                [
+                  "K-34",
+                  "West",
+                  "20"
+                ]
+              ]
+            },
+            "referenceFile": {
+              "name": "west-handoff.csv",
+              "rows": [
+                [
+                  "Job",
+                  "Team",
+                  "Visits"
+                ],
+                [
+                  "K-34",
+                  "West",
+                  "20"
+                ],
+                [
+                  "K-02",
+                  "West",
+                  "13"
+                ],
+                [
+                  "K-16",
+                  "West",
+                  "6"
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "quiz": {
+        "title": "Dispatch desk quiz",
+        "passMark": 3,
+        "questions": [
+          {
+            "id": "range",
+            "prompt": "You sort Visits and the values move, but the job IDs stay in their old positions. What should you change?",
+            "options": [
+              "Sort the entire table by Visits.",
+              "Sort only the job IDs next.",
+              "Rename the Visits column."
+            ],
+            "answer": 0,
+            "skill": "Sort complete records by a numeric column",
+            "practiceLesson": "sort-field-jobs",
+            "explanation": "Sorting the full data range keeps each numeric value paired with the other cells in its record."
+          },
+          {
+            "id": "restore",
+            "prompt": "How do you restore all jobs after filtering the Team column to North?",
+            "options": [
+              "Re-enter the missing records.",
+              "Select All in the Team filter.",
+              "Sort the sheet by Job."
+            ],
+            "answer": 1,
+            "skill": "Filter a table and restore every record",
+            "practiceLesson": "filter-the-team",
+            "explanation": "The filter controls visibility. Selecting All displays the existing rows again."
+          },
+          {
+            "id": "deliver",
+            "prompt": "How can you verify exactly what another tool will read from your exported handoff?",
+            "options": [
+              "Check the highlighted filter arrow.",
+              "Count the open workbook tabs.",
+              "Reopen the exported CSV and inspect its rows."
+            ],
+            "answer": 2,
+            "skill": "Deliver a sorted subset as a portable file",
+            "practiceLesson": "west-handoff",
+            "explanation": "Opening the exported file lets you inspect the delivered rows and columns directly."
+          }
+        ]
+      }
+    }
+  ]
+}
