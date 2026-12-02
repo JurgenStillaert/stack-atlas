@@ -1,0 +1,23 @@
+record_version: 1
+app:
+  slug: stackatlas
+  repository: https://github.com/JurgenStillaert/stack-atlas
+  stack: Nginx en Vite
+  dockerfile_or_compose: preview/Dockerfile
+  public_port: 8080
+  health_live_path: /health
+  health_ready_path: /health
+environments:
+  staging:
+    urls: [https://stackatlas.codefondo.eu]
+deployment:
+  branch: test/stackatlas-local-pytorch
+  ci_workflow: .github/workflows/pytorch-preview.yml
+  promotion_procedure: Bouw de geteste commit en deploy de image op digest via Coolify.
+  rollback_procedure: Selecteer de vorige geteste digest of stop de testapplicatie in Coolify.
+operations:
+  persistent_paths: []
+  backup_registration: De testsite bewaart geen gegevens op de server.
+  resource_limits: 0.25 CPU en 64 MiB
+handover:
+  documentation: preview/README.md

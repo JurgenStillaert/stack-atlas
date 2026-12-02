@@ -1,0 +1,23 @@
+name: stack-atlas-pytorch-preview
+
+services:
+  runner:
+    build: .
+    ports:
+      - "127.0.0.1:54897:54897"
+    environment:
+      STACK_ATLAS_PREVIEW_ORIGIN: "${STACK_ATLAS_PREVIEW_ORIGIN:-https://stackatlas.codefondo.eu}"
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 1g
+    cpus: 2
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:54897/health', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 5

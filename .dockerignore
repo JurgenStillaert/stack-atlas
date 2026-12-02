@@ -1,5 +1,13 @@
 **
 !Dockerfile
+!preview/
+!preview/Dockerfile
+!preview/nginx.conf
+!preview/runner/
+!preview/runner/Dockerfile
+!preview/runner/compose.yaml
+!preview/runner/server.py
+!preview/runner/exercise.py
 !src/
 !src/app/
 !src/app/**

@@ -1,0 +1,35 @@
+name: PyTorch browser preview
+
+on:
+  push:
+    branches: [test/stackatlas-local-pytorch]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build preview
+        run: docker build --file preview/Dockerfile --tag stack-atlas-pytorch-preview .
+      - name: Verify static hosting and runner download
+        run: |
+          docker run --detach --name preview --publish 127.0.0.1:54895:8080 stack-atlas-pytorch-preview
+          curl --retry 5 --retry-connrefused --fail --silent --show-error http://127.0.0.1:54895/health
+          curl --fail --silent --show-error http://127.0.0.1:54895/ > preview.html
+          grep -q 'Stack Atlas' preview.html
+          curl --fail --silent --show-error http://127.0.0.1:54895/downloads/stack-atlas-pytorch-runner.zip --output runner.zip
+          python -m zipfile -t runner.zip
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' --request POST http://127.0.0.1:54895/run)" = '404'
+      - name: Run real PyTorch checks using the downloaded bundle
+        run: |
+          python -m zipfile -e runner.zip "$RUNNER_TEMP/stack-atlas-runner"
+          cd "$RUNNER_TEMP/stack-atlas-runner"
+          docker compose up --build --detach --wait
+          python "$GITHUB_WORKSPACE/preview/runner/test_companion.py" -v
